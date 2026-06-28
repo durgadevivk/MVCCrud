@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.w3.org/1999/xhtml">
+<head>
+    <meta charset="UTF-8">
+    <title>Student Registration Form</title>
+</head>
+<body>
+<h3>Student Registration Form</h3>
+<form th:action="@{/processStudentForm}" th:object="${student}" method="post">
+    FirstName:<input type="text" th:field="${student.firstName}" placeholder="Enter your FirstName"><br><br>
+    LastName:<input type="text" th:field="${student.lasName}" placeholder="Enter your lastName"><br><br>
+    Country:<select th:field="${student.country}">
+
+    <option th:each="temCountry:${country}" th:value="${temCountry}" th:text="${temCountry}"></option>
+</select><br><br>
+    <p>Fav Language:</p>
+    <input type="radio" th:field="${student.favLang}" id="html" name="favLang" value="">
+    <label for="html">HTML</label><br>
+    <input type="radio" th:field="${student.favLang}"id="css" name="favlang" value="">
+    <label for="css">CSS</label><br><br>
+    <p>Choose Your Known Languages:</p>
+    <input type="checkbox" th:field="${student.language}" name="languages" value="tamil" > Tamil<br>
+    <input type="checkbox" th:field="${student.language}" name="languages" value="telugu"> Telugu<br>
+    <input type="checkbox" th:field="${student.language}" name="languages" value="hindi"> Hindi<br>
+    <input type="checkbox" th:field="${student.language}" name="languages" value="english"> English<br><br>
+
+
+    <input type="submit" value="submit">
+</form>
+
+</body>
+</html>
